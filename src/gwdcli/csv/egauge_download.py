@@ -274,7 +274,7 @@ def egauge_download(
             index_col="Date & Time",
             parse_dates=True,
         )
-        df.index = df.index.sort_values()
+        df = df.sort_index(kind="stable")
         df.index = df.index.tz_localize("UTC")
         if local_time:
             df.index = df.index.tz_convert(pendulum.now().timezone.name)
